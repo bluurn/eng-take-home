@@ -56,23 +56,49 @@ defmodule AdboxWeb.CoreComponents do
       id={@id}
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
-      class="toast toast-top toast-end z-50"
+      class="fixed top-4 right-4 z-50 animate-[slideInRight_0.3s_ease-out]"
       {@rest}
     >
       <div class={[
-        "alert w-80 sm:w-96 max-w-80 sm:max-w-96 text-wrap",
-        @kind == :info && "alert-info",
-        @kind == :error && "alert-error"
+        "flex items-start gap-3 p-4 rounded-xl shadow-2xl border backdrop-blur-sm transition-all duration-200 hover:shadow-3xl max-w-md",
+        @kind == :info && "bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 text-blue-900",
+        @kind == :error && "bg-gradient-to-r from-red-50 to-pink-50 border-red-200 text-red-900"
       ]}>
-        <.icon :if={@kind == :info} name="hero-information-circle" class="size-5 shrink-0" />
-        <.icon :if={@kind == :error} name="hero-exclamation-circle" class="size-5 shrink-0" />
-        <div>
-          <p :if={@title} class="font-semibold">{@title}</p>
-          <p>{msg}</p>
+        <div class={[
+          "flex-shrink-0 rounded-lg p-2",
+          @kind == :info && "bg-blue-100",
+          @kind == :error && "bg-red-100"
+        ]}>
+          <.icon
+            :if={@kind == :info}
+            name="hero-information-circle"
+            class={[
+              "size-5",
+              @kind == :info && "text-blue-600"
+            ]}
+          />
+          <.icon
+            :if={@kind == :error}
+            name="hero-exclamation-circle"
+            class={[
+              "size-5",
+              @kind == :error && "text-red-600"
+            ]}
+          />
         </div>
-        <div class="flex-1" />
-        <button type="button" class="group self-start cursor-pointer" aria-label={gettext("close")}>
-          <.icon name="hero-x-mark" class="size-5 opacity-40 group-hover:opacity-70" />
+        <div class="flex-1 min-w-0">
+          <p :if={@title} class="font-bold text-sm mb-1">{@title}</p>
+          <p class="text-sm">{msg}</p>
+        </div>
+        <button
+          type="button"
+          class="group flex-shrink-0 p-1 rounded-lg hover:bg-white/50 transition-colors duration-150"
+          aria-label={gettext("close")}
+        >
+          <.icon
+            name="hero-x-mark"
+            class="size-5 opacity-60 group-hover:opacity-100 transition-opacity duration-150"
+          />
         </button>
       </div>
     </div>

@@ -120,7 +120,9 @@ mix ecto.drop && mix ecto.create && mix ecto.migrate && mix adbox.seed --start
 
 ## Production Deployment
 
-See the [Phoenix deployment guide](https://hexdocs.pm/phoenix/deployment.html)## Learn more
+See the [Phoenix deployment guide](https://hexdocs.pm/phoenix/deployment.html)
+
+## Learn more
 
 - Official website: <https://www.phoenixframework.org/>
 - Guides: <https://hexdocs.pm/phoenix/overview.html>
